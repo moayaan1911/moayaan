@@ -13,9 +13,12 @@ const publications: Record<
     title: string;
     description: string;
     cover: string;
+    coverWidth: number;
+    coverHeight: number;
     pdf: string;
     linkLabel: string;
     linkUrl: string;
+    publishedTime?: string;
   }
 > = {
   research: {
@@ -23,15 +26,20 @@ const publications: Record<
     description:
       "A Cross-Chain Architecture for Coupling ERC-8004 Agent Identity with x402 Micro-Settlement Across Solana and Ethereum — a blockchain research paper on autonomous agent infrastructure.",
     cover: "/coverResearch.png",
+    coverWidth: 1334,
+    coverHeight: 970,
     pdf: "/x402_ERC8004_Paper_SHORT.pdf",
     linkLabel: "View on Zenodo",
     linkUrl: "https://zenodo.org/records/21394562",
+    publishedTime: "2026-07-16",
   },
   ebook: {
     title: "Ebook | Mohammad Ayaan",
     description:
       "Solidity Smart Contracts: From Zero to Production — a Foundry-first guide to writing, testing, and deploying Solidity smart contracts.",
     cover: "/coverEbook.png",
+    coverWidth: 572,
+    coverHeight: 914,
     pdf: "/SolidityEbook.pdf",
     linkLabel: "View on Leanpub",
     linkUrl: "https://leanpub.com/solidity-ebook",
@@ -41,9 +49,12 @@ const publications: Record<
     description:
       "Autonomous Agent Economies on Blockchain — Business Models and Value Creation via the x402 Protocol in Web3, a research paper on agent-based business models in decentralized ecosystems.",
     cover: "/coverResearch2.png",
+    coverWidth: 1336,
+    coverHeight: 966,
     pdf: "/Agent_Economies_DBA_Paper.pdf",
     linkLabel: "View on Zenodo",
     linkUrl: "https://zenodo.org/records/21730620",
+    publishedTime: "2026-08-01",
   },
 };
 
@@ -57,6 +68,7 @@ function getJsonLd(slug: string, pub: (typeof publications)[string]) {
       url: "https://zenodo.org/records/21394562",
       doi: "10.5281/zenodo.21394562",
       author: {
+        "@id": `${absoluteUrl("/")}#person`,
         "@type": "Person",
         name: "MD Ayaan Siddiqui",
         url: "https://moayaan.com",
@@ -74,6 +86,8 @@ function getJsonLd(slug: string, pub: (typeof publications)[string]) {
         name: "Preprint",
         url: "https://zenodo.org",
       },
+      inLanguage: "en",
+      isAccessibleForFree: true,
     };
   }
 
@@ -85,6 +99,7 @@ function getJsonLd(slug: string, pub: (typeof publications)[string]) {
       description: pub.description,
       url: "https://leanpub.com/solidity-ebook",
       author: {
+        "@id": `${absoluteUrl("/")}#person`,
         "@type": "Person",
         name: "MD Ayaan Siddiqui",
         url: "https://moayaan.com",
@@ -117,6 +132,7 @@ function getJsonLd(slug: string, pub: (typeof publications)[string]) {
       url: "https://zenodo.org/records/21730620",
       doi: "10.5281/zenodo.21730620",
       author: {
+        "@id": `${absoluteUrl("/")}#person`,
         "@type": "Person",
         name: "MD Ayaan Siddiqui",
         url: "https://moayaan.com",
@@ -134,6 +150,8 @@ function getJsonLd(slug: string, pub: (typeof publications)[string]) {
         name: "Preprint",
         url: "https://zenodo.org",
       },
+      inLanguage: "en",
+      isAccessibleForFree: true,
     };
   }
 
@@ -159,14 +177,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [
         {
           url: pub.cover,
-          width: 1200,
-          height: 630,
+          width: pub.coverWidth,
+          height: pub.coverHeight,
           alt: pub.title,
         },
       ],
       type: "article",
-    },
+    } as Metadata["openGraph"],
   };
+
+  if (pub.publishedTime) {
+    base.openGraph = {
+      ...base.openGraph,
+      type: "article",
+      publishedTime: pub.publishedTime,
+      modifiedTime: pub.publishedTime,
+      authors: [siteConfig.legalName],
+      tags: ["blockchain", "AI agents", "x402", "ERC-8004", "Solana", "Ethereum"],
+    } as Metadata["openGraph"];
+  }
 
   if (slug === "research") {
     base.other = {

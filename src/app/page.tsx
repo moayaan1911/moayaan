@@ -33,9 +33,9 @@ export default function Home() {
               </h1>
 
               <p className="credibility">
-                Published Researcher <span className="sep">·</span>{" "}
                 Blockchain Developer <span className="sep">·</span>{" "}
-                MBA in Blockchain Management
+                MBA in Blockchain Management <span className="sep">·</span>{" "}
+                Independent Researcher
               </p>
 
               <div className="btn-row">
@@ -88,16 +88,13 @@ export default function Home() {
                   <span className="live"></span>Open for collaborations.
                 </span>
                 <span className="value value-spaced">
-                  <span className="live"></span>Pursuing further academic research on:
-                  <br />
-                  <span className="muted" style={{ marginLeft: 28 }}>Agentic Infrastructure on Blockchain</span>
-                  <br />
-                  <span className="muted" style={{ marginLeft: 28 }}>Shariah-Compliant DeFi</span>
-                  <br />
-                  <span className="muted" style={{ marginLeft: 28 }}>Autonomous Agent Economies</span>
+                  <span className="live"></span>Pursuing further academic research.
                 </span>
                 <span className="value value-spaced">
                   <span className="live"></span>Context Engineering personal projects.
+                </span>
+                <span className="value value-spaced">
+                  <span className="live"></span>Focusing on Smart Contract Security.
                 </span>
               </div>
             </aside>
@@ -248,7 +245,8 @@ export default function Home() {
                 <img src="/coverResearch.png" alt="Research Paper cover" />
               </div>
               <h3 className="ptitle">
-                A Cross-Chain Architecture ..... ..... Ethereum
+                A Cross-Chain Architecture for Coupling ERC-8004 Agent
+                Identity with x402 Micro-Settlement Across Solana and Ethereum
               </h3>
               <p className="pdesc">
                 Agentic infrastructure on blockchain - x402 protocol for
@@ -369,14 +367,14 @@ export default function Home() {
             <h2>Skills:</h2>
             <div className="skills-row">
               <span className="skill">Web3</span>
-              <span className="skill">Next.js</span>
-              <span className="skill">Smart Contracts</span>
-              <span className="skill">Context Engineering</span>
-              <span className="skill">AI Tools</span>
               <span className="skill">Solidity</span>
-              <span className="skill">Foundry</span>
+              <span className="skill">Next.js</span>
               <span className="skill">Project Management</span>
+              <span className="skill">Foundry</span>
               <span className="skill">Solana</span>
+              <span className="skill">Smart Contract Auditing</span>
+              <span className="skill">FDE</span>
+              <span className="skill">MCP &amp; AI Tools</span>
             </div>
           </div>
         </section>
@@ -390,8 +388,8 @@ export default function Home() {
                 MD Ayaan Siddiqui <span className="footer-year">© <CurrentYear /></span>
               </div>
               <p>
-                Available for PhD discussions, remote blockchain work, crypto
-                research, and Web3 technical consulting.
+                Open to remote blockchain work, crypto research, and Web3
+                technical consulting.
               </p>
             </div>
 

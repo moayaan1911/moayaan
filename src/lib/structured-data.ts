@@ -35,6 +35,32 @@ const projects = [
   },
 ];
 
+const publications = [
+  {
+    type: "ScholarlyArticle",
+    name: "A Cross-Chain Architecture for Coupling ERC-8004 Agent Identity with x402 Micro-Settlement Across Solana and Ethereum",
+    url: "https://zenodo.org/records/21394562",
+    doi: "10.5281/zenodo.21394562",
+    datePublished: "2026-07-16",
+    publisher: "Zenodo",
+  },
+  {
+    type: "ScholarlyArticle",
+    name: "Autonomous Agent Economies on Blockchain",
+    url: "https://zenodo.org/records/21730620",
+    doi: "10.5281/zenodo.21730620",
+    datePublished: "2026-08-01",
+    publisher: "Zenodo",
+  },
+  {
+    type: "Book",
+    name: "Solidity Smart Contracts: From Zero to Production",
+    url: "https://leanpub.com/solidity-ebook",
+    datePublished: "2026-01-01",
+    publisher: "Leanpub",
+  },
+];
+
 export const homeJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -72,6 +98,20 @@ export const homeJsonLd = {
       mainEntity: {
         "@id": absoluteUrl("/#person"),
       },
+      hasPart: publications.map((pub) => ({
+        "@type": pub.type,
+        name: pub.name,
+        url: pub.url,
+        ...(pub.doi ? { identifier: `https://doi.org/${pub.doi}` } : {}),
+        datePublished: pub.datePublished,
+        publisher: {
+          "@type": "Organization",
+          name: pub.publisher,
+        },
+        author: {
+          "@id": absoluteUrl("/#person"),
+        },
+      })),
     },
     {
       "@type": "Person",
@@ -97,19 +137,53 @@ export const homeJsonLd = {
         "Solana",
         "AI tools",
       ],
-      alumniOf: {
-        "@type": "CollegeOrUniversity",
-        name: "Universita degli Studi Guglielmo Marconi",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Lucknow",
+        addressRegion: "Uttar Pradesh",
+        addressCountry: "IN",
       },
-      hasCredential: {
-        "@type": "EducationalOccupationalCredential",
-        name: "MBA in Blockchain Management",
-        credentialCategory: "Master of Business Administration",
-        recognizedBy: {
+      knowsLanguage: ["en", "hi"],
+      alumniOf: [
+        {
           "@type": "CollegeOrUniversity",
           name: "Universita degli Studi Guglielmo Marconi",
+          address: {
+            "@type": "PostalAddress",
+            addressCountry: "IT",
+          },
         },
-      },
+        {
+          "@type": "CollegeOrUniversity",
+          name: "Chandigarh Engineering College, IK Gujral Punjab Technical University",
+          address: {
+            "@type": "PostalAddress",
+            addressCountry: "IN",
+          },
+        },
+      ],
+      hasCredential: [
+        {
+          "@type": "EducationalOccupationalCredential",
+          name: "Online MBA in Blockchain Management from Italy (106/110, Eccellente)",
+          credentialCategory: "Master of Business Administration",
+          educationalLevel: "Master's degree",
+          recognizedBy: {
+            "@type": "CollegeOrUniversity",
+            name: "Universita degli Studi Guglielmo Marconi",
+          },
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          name: "B.Tech in Computer Science and Engineering (CGPA 7.71/10)",
+          credentialCategory: "Bachelor of Technology",
+          educationalLevel: "Bachelor's degree",
+          recognizedBy: {
+            "@type": "CollegeOrUniversity",
+            name: "IK Gujral Punjab Technical University",
+          },
+        },
+      ],
     },
     {
       "@type": "ItemList",
